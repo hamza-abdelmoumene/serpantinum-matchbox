@@ -96,9 +96,15 @@ Popup {
                 PluginSlider {
                     id: minutes
                     Layout.fillWidth: true
-                    from: 5
-                    to: 90
+                    from: 1
+                    to: 120
                     stepSize: 5
+                }
+
+                // The slider sets its own value when it is moved, which would end a plain binding.
+                Binding {
+                    target: minutes
+                    property: "value"
                     value: root.plugin.setting("minutes", 25)
                 }
 
@@ -206,7 +212,7 @@ Popup {
                                         height: root.plugin.s(3.6)
                                         radius: height / 2
                                         rotation: (index * 37 + 11) % 9 - 4
-                                        color: pile.modelData.date.toDateString() === new Date(root.main.now).toDateString() ? root.theme.red : root.theme.overlay1
+                                        color: pile.modelData.date.toDateString() === new Date(root.main.now).toDateString() ? root.theme.red : root.theme.subtext0
                                     }
                                 }
                             }

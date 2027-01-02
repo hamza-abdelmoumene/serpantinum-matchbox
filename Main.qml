@@ -106,6 +106,9 @@ PluginMain {
         }
     }
 
+    // The match burns on in the file, but nobody is left to end the silence. It comes back with the match.
+    onUnloading: if (match && match.quiet && plugin.notifications) plugin.notifications.setDnd(false)
+
     function save() {
         if (!usable) return;
         let all = {}, keys = Object.keys(days).sort().slice(-keepDays);
@@ -148,6 +151,7 @@ PluginMain {
                 // It went on burning while the shell was away.
                 if (box.match && box.match.start > 0 && box.match.minutes > 0) root.match = box.match;
                 root.tick();
+                if (root.match && root.match.quiet && root.plugin.notifications) root.plugin.notifications.setDnd(true);
             } catch (e) {
                 root.plugin.log.error("box.json: " + e.message);
             }

@@ -151,11 +151,13 @@ Widget {
                 PluginIconButton {
                     visible: root.main !== null && root.main.burning
                     icon: "󰈐"
+                    accentColor: root.plugin.theme.surface1
                     onClicked: root.main.blowOut()
                 }
 
                 PluginIconButton {
                     icon: "󰏪"
+                    accentColor: root.plugin.theme.surface1
                     onClicked: root.plugin.popups.toggle("box")
                 }
             }

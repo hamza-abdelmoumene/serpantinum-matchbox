@@ -28,7 +28,9 @@ BarFace {
         }
 
         PluginText {
-            text: !root.main ? "—" : (root.burning ? root.main.leftText() : root.main.burnt.length)
+            // On a vertical bar the unit gets a line of its own.
+            text: !root.main ? "—" : (root.burning ? root.main.leftText().replace(" ", root.isVertical ? "\n" : " ") : root.main.burnt.length)
+            horizontalAlignment: Text.AlignHCenter
             font.pixelSize: root.s(root.isVertical ? 10 : 13)
             font.bold: true
         }
